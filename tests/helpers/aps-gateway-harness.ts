@@ -222,7 +222,7 @@ export async function bootGateway(params: {
     plugins: { slots: { memory: 'none' } },
     agents: {
       defaults: {
-        heartbeat: { every: '0m' }, skipBootstrap: true, skills: [],
+        skipBootstrap: true, skills: [],
         model: { primary: 'aps-proof/aps-proof' },
         models: { 'aps-proof/aps-proof': { agentRuntime: { id: 'openclaw' } } },
       },
@@ -326,6 +326,29 @@ export async function bootGateway(params: {
     },
     cleanup: () => rmSync(root, { recursive: true, force: true }),
   }
+}
+
+/** Installs a plugin tarball before the Gateway starts and fails the test when
+ *  the install command does not exit 0. A failed install would otherwise leave
+ *  the Gateway running without the plugin, and a gating test could pass for
+ *  the wrong reason. */
+export async function installPluginOrThrow(handle: GatewayHandle, tarball: string) {
+  const result = await handle.run(['plugins', 'install', tarball, '--accept-capabilities', '--force'])
+  if (result.code !== 0) {
+    throw new Error(`plugins install exited ${result.code}:\n${result.stdout}${result.stderr}`)
+  }
+  return result
+}
+
+/** Waits for the plugin's own ready line after the Gateway starts, so a test
+ *  only proceeds when the APS plugin is actually loaded. */
+export async function assertPluginLoaded(handle: GatewayHandle, timeoutMs = 15_000): Promise<void> {
+  const deadline = Date.now() + timeoutMs
+  while (Date.now() < deadline) {
+    if (handle.logs().includes('[aps] aps plugin ready')) return
+    await new Promise((r) => setTimeout(r, 250))
+  }
+  throw new Error(`APS plugin did not report ready. captured output:\n${handle.logs() || '(nothing)'}`)
 }
 
 export function readNetworkAttempts(handle: GatewayHandle): string {
