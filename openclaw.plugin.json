@@ -1,7 +1,7 @@
 {
   "id": "aps",
   "name": "Agent Passport System",
-  "description": "Agent Passport System trust verification provider for OpenClaw. Targets Agent Trust Verification Provider Pattern v0.1. Verified on OpenClaw 2026.9.3 for plugin-install gating via Gateway plugins.install and high-risk tool-call gating.",
+  "description": "Agent Passport System trust verification provider for OpenClaw. Targets Agent Trust Verification Provider Pattern v0.1. Tested on OpenClaw 2026.9.3 and 2026.12.6 for plugin-install gating via Gateway plugins.install and high-risk tool-call gating.",
   "activation": { "onStartup": true },
   "configSchema": {
     "type": "object",

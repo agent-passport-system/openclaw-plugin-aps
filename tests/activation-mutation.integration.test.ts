@@ -17,6 +17,7 @@ import {
   bootGateway,
   countExecutions,
   type GatewayHandle,
+  installPluginOrThrow,
   readNetworkAttempts,
   REPO_ROOT,
   startMockModel,
@@ -76,7 +77,9 @@ async function runCase(counter: string) {
     },
     modelBaseUrl: model.baseUrl,
   })
-  await handle.run(['plugins', 'install', tgz, '--accept-capabilities', '--force'])
+  // No readiness wait here. The baseline case asserts the ready line itself,
+  // and the mutated case expects the plugin NOT to start.
+  await installPluginOrThrow(handle, tgz)
   await handle.start()
   await handle.run(['agent', '-m', `Run the ${TOOL} tool, then report the result.`, '--json'])
 

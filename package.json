@@ -26,17 +26,17 @@
     "lint": "tsc --noEmit --strict --noUnusedLocals --noUnusedParameters"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=24.16.0 <25 || >=26.1.0"
   },
   "dependencies": {
     "agent-passport-system": "^8.0.0"
   },
   "peerDependencies": {
-    "openclaw": "2026.9.3"
+    "openclaw": ">=2026.9.3 <=2026.12.6"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
-    "openclaw": "2026.9.3",
+    "openclaw": "2026.12.6",
     "typescript": "^5.3.3",
     "vite": "^8.3.8",
     "vitest": "^5.1.1"
@@ -64,12 +64,12 @@
       "./dist/index.js"
     ],
     "compat": {
-      "pluginApi": "2026.9.3",
+      "pluginApi": ">=2026.9.3",
       "minGatewayVersion": "2026.9.3"
     },
     "build": {
-      "openclawVersion": "2026.9.3",
-      "pluginSdkVersion": "2026.9.3"
+      "openclawVersion": "2026.12.6",
+      "pluginSdkVersion": "2026.12.6"
     }
   }
 }
