@@ -12,8 +12,10 @@ import {
   bootGateway,
   CH_PACKAGE,
   CH_VERSION,
+  assertPluginLoaded,
   countExecutions,
   type GatewayHandle,
+  installPluginOrThrow,
   readNetworkAttempts,
   REPO_ROOT,
   startClawHubFixture,
@@ -64,8 +66,9 @@ async function boot(params: {
   open.push(handle)
   // Install BEFORE the Gateway starts: plugin source changes take effect only
   // on the next Gateway start, so installing afterwards leaves it unloaded.
-  const install = await handle.run(['plugins', 'install', tarball, '--accept-capabilities', '--force'])
+  const install = await installPluginOrThrow(handle, tarball)
   await handle.start()
+  await assertPluginLoaded(handle)
   return { handle, install }
 }
 

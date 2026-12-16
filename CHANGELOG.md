@@ -1,3 +1,11 @@
+## Unreleased
+
+**Accepts OpenClaw 2026.9.3 to 2026.12.13.** 0.4.0 declared 2026.9.3 as the only plugin API version, so newer OpenClaw releases refused to install it. `compat.pluginApi` and the `openclaw` peer dependency now declare the same range, and the test suite ran on every stable release in it.
+
+**Node.js requirement.** `engines.node` is now `>=24.16.0 <25 || >=26.1.0`, the requirement of the tested OpenClaw hosts. It was `>=20`.
+
+No change in `src/`.
+
 ## 0.4.0 (2026-10-14)
 
 **Depends on `agent-passport-system` ^8.0.0**, up from ^6.0.1. The OpenClaw pin (2026.9.3) is unchanged.
