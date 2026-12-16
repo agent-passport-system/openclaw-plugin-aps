@@ -64,7 +64,7 @@
       "./dist/index.js"
     ],
     "compat": {
-      "pluginApi": ">=2026.9.3",
+      "pluginApi": ">=2026.9.3 <=2026.12.13",
       "minGatewayVersion": "2026.9.3"
     },
     "build": {

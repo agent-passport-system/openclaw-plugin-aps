@@ -324,7 +324,9 @@ export async function bootGateway(params: {
       await new Promise((r) => setTimeout(r, 500))
       gw?.kill('SIGKILL')
     },
-    cleanup: () => rmSync(root, { recursive: true, force: true }),
+    // The host can still be writing state just after it is killed, so a delete
+    // that finds a new file is retried instead of failing the test.
+    cleanup: () => rmSync(root, { recursive: true, force: true, maxRetries: 20, retryDelay: 250 }),
   }
 }
 

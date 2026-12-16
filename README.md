@@ -2,17 +2,22 @@
 
 OpenClaw plugin: Agent Passport System trust verification provider. Targets [Agent Trust Verification Provider Pattern v0.1](https://github.com/aeoess/agent-trust-verification-providers).
 
-> **Known issue (verified 2026-09-08): the published 0.1.1 npm artifact and the 0.2.1 ClawHub artifact do not register successfully on OpenClaw 2026.9.3 and do not provide the gating described below.** Registration fails on the first hook, before the enforcement hooks and the gateway methods are installed. 0.3.0 is the first release verified end-to-end against OpenClaw 2026.9.3.
+> **Published releases and this branch.** The latest npm release, 0.4.0, installs only on OpenClaw 2026.9.3. Newer OpenClaw versions refuse it. The change that accepts OpenClaw 2026.9.3 to 2026.12.13 is in this repository and is not released yet.
 >
-> To check an installation, run `openclaw plugins inspect aps --runtime`. On an affected version it reports a registration error. `openclaw plugins list --json` may still report the plugin as `loaded`, so use runtime inspection for this issue.
+> Versions 0.1.0, 0.1.1 and the 0.2.1 ClawHub artifact do not register on OpenClaw 2026.9.3 and do not provide the gating described below. To check an installation, run `openclaw plugins inspect aps --runtime`. On those versions it reports a registration error. `openclaw plugins list --json` may still report the plugin as `loaded`.
 
 The plugin gates plugin installs against the APS public trust registry on the Gateway `plugins.install` path, gates high-risk tool calls behind explicit approval, and exposes APS primitives (grade lookup, delegation verification, message signing) via OpenClaw gateway RPC. It runs entirely in the OpenClaw plugin lifecycle and adds no requirement on OpenClaw core.
 
 Delegation verification is implemented through `agent-passport-system` 8.0.0. The plugin contains no independent verifier. Delegation verification uses the authority-aware chain verifier with trust anchors the operator configures, so an integrity result is never returned as an authorization decision (SDK 6.0.0, advisory GHSA-r2fw-x6mg-f6h8). The `state` field of the result is `valid`, `invalid`, `indeterminate` or `unsupported`, and only `state: "valid"` (with `valid: true`) is an accepted chain.
 
+## Requirements
+
+- **OpenClaw:** 2026.9.3 to 2026.12.13 for the unreleased version in this repository. The test suite ran on every stable release in that range. The published 0.4.0 accepts 2026.9.3 only. A newer OpenClaw release is added after the suite passes on it.
+- **Node.js:** 24.16.0 or later within version 24, or 26.1.0 or later. This is the requirement of the OpenClaw versions at both ends of the range.
+
 ## Install
 
-Version 0.3.0 is the corrected release verified end-to-end against OpenClaw 2026.9.3. Until 0.3.0 is published, these commands install an affected version and should not be relied on for enforcement.
+These commands install the published release.
 
 ```bash
 clawhub install agent-passport-system-openclaw-plugin
