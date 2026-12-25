@@ -138,13 +138,25 @@ describe('APS runtime invariants', () => {
       clawhubUrl: clawhub.registry,
     })
 
-    const install = await handle.run([
-      'gateway', 'call', 'plugins.install',
-      '--params',
-      JSON.stringify({ source: 'clawhub', packageName: CH_PACKAGE, version: CH_VERSION, acknowledgeInstallPolicyWarning: true }),
-      '--timeout', '120000', '--json',
-    ])
-    const output = `${install.stdout}${install.stderr}`
+    const requestInstall = async () => {
+      const install = await handle.run([
+        'gateway', 'call', 'plugins.install',
+        '--params',
+        JSON.stringify({ source: 'clawhub', packageName: CH_PACKAGE, version: CH_VERSION, acknowledgeInstallPolicyWarning: true }),
+        '--timeout', '120000', '--json',
+      ])
+      return `${install.stdout}${install.stderr}`
+    }
+    // Just after startup the host can refuse the request because another plugin
+    // or config operation holds its lock. It has not accepted the request then,
+    // so ask again. Any other answer, or the deadline, goes to the assertions.
+    const HOST_BUSY = 'Another plugin or config operation is already running'
+    const deadline = Date.now() + 60_000
+    let output = await requestInstall()
+    while (output.includes(HOST_BUSY) && Date.now() < deadline) {
+      await new Promise((resolve) => setTimeout(resolve, 1_000))
+      output = await requestInstall()
+    }
 
     // the handler ran: it resolved the npm scope and asked the loopback verifier
     expect(verifier.hits.join(' ')).toContain('apsfixture')
