@@ -71,5 +71,8 @@
       "openclawVersion": "2026.12.13",
       "pluginSdkVersion": "2026.12.13"
     }
+  },
+  "overrides": {
+    "npm": "12.2.3"
   }
 }
