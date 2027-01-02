@@ -2,28 +2,31 @@
 
 OpenClaw plugin: Agent Passport System trust verification provider. Targets [Agent Trust Verification Provider Pattern v0.1](https://github.com/aeoess/agent-trust-verification-providers).
 
-> **Published releases and this branch.** The latest npm release, 0.4.0, installs only on OpenClaw 2026.9.3. Newer OpenClaw versions refuse it. The change that accepts OpenClaw 2026.9.3 to 2026.12.13 is in this repository and is not released yet.
+> **Which version to use.** Version 0.5.0 installs on OpenClaw 2026.9.3 to 2026.12.27. Version 0.4.0 installs only on OpenClaw 2026.9.3, and newer OpenClaw versions refuse it.
 >
 > Versions 0.1.0, 0.1.1 and the 0.2.1 ClawHub artifact do not register on OpenClaw 2026.9.3 and do not provide the gating described below. To check an installation, run `openclaw plugins inspect aps --runtime`. On those versions it reports a registration error. `openclaw plugins list --json` may still report the plugin as `loaded`.
 
 The plugin gates plugin installs against the APS public trust registry on the Gateway `plugins.install` path, gates high-risk tool calls behind explicit approval, and exposes APS primitives (grade lookup, delegation verification, message signing) via OpenClaw gateway RPC. It runs entirely in the OpenClaw plugin lifecycle and adds no requirement on OpenClaw core.
 
-Delegation verification is implemented through `agent-passport-system` 8.0.0. The plugin contains no independent verifier. Delegation verification uses the authority-aware chain verifier with trust anchors the operator configures, so an integrity result is never returned as an authorization decision (SDK 6.0.0, advisory GHSA-r2fw-x6mg-f6h8). The `state` field of the result is `valid`, `invalid`, `indeterminate` or `unsupported`, and only `state: "valid"` (with `valid: true`) is an accepted chain.
+Delegation verification is implemented through `agent-passport-system` 8.2.10 or later within version 8. The plugin contains no independent verifier. Delegation verification uses the authority-aware chain verifier with trust anchors the operator configures, so an integrity result is never returned as an authorization decision (SDK 6.0.0, advisory GHSA-r2fw-x6mg-f6h8). The `state` field of the result is `valid`, `invalid`, `indeterminate` or `unsupported`, and only `state: "valid"` (with `valid: true`) is an accepted chain.
 
 ## Requirements
 
-- **OpenClaw:** 2026.9.3 to 2026.12.13 for the unreleased version in this repository. The test suite ran on every stable release in that range. The published 0.4.0 accepts 2026.9.3 only. A newer OpenClaw release is added after the suite passes on it.
+- **OpenClaw:** 2026.9.3 to 2026.12.27. The test suite ran on every stable release in that range. A newer OpenClaw release is added after the suite passes on it.
 - **Node.js:** 24.16.0 or later within version 24, or 26.1.0 or later. This is the requirement of the OpenClaw versions at both ends of the range.
 
 ## Install
 
-These commands install the published release.
+> **Important:** Install the exact version shown below. An installation without a version may select an older release that installs successfully but fails to register its checks. Always verify registration before relying on the plugin.
 
 ```bash
-clawhub install agent-passport-system-openclaw-plugin
-# or
-npm install agent-passport-system-openclaw-plugin
+openclaw plugins install npm:agent-passport-system-openclaw-plugin@0.5.0 --pin
+openclaw plugins inspect aps --runtime
 ```
+
+OpenClaw asks you to confirm the source, because the package comes from npm and not from ClawHub. `--pin` records the exact version.
+
+The second command should list the hooks `before_install`, `before_tool_call` and `gateway_start`, and the three `aps.` Gateway methods. Running `npm install` on its own downloads the package but does not register it with OpenClaw.
 
 ## Configuration
 

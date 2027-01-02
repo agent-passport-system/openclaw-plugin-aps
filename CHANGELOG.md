@@ -1,8 +1,14 @@
-## Unreleased
+## 0.5.0
 
-**Accepts OpenClaw 2026.9.3 to 2026.12.13.** 0.4.0 declared 2026.9.3 as the only plugin API version, so newer OpenClaw releases refused to install it. `compat.pluginApi` and the `openclaw` peer dependency now declare the same range, and the test suite ran on every stable release in it.
+**Accepts OpenClaw 2026.9.3 to 2026.12.27.** 0.4.0 declared 2026.9.3 as the only plugin API version, so newer OpenClaw releases refused to install it. `compat.pluginApi` and the `openclaw` peer dependency now declare the same range, and the test suite ran on every stable release in it.
+
+**Requires `agent-passport-system` 8.2.10 or later within version 8.** The minimum was 8.0.0, which has published security advisories. The plugin calls two SDK functions, `verifyAuthorityDelegationChain` and `sign`. The tests now run against 8.2.10, the version a new install receives.
 
 **Node.js requirement.** `engines.node` is now `>=24.16.0 <25 || >=26.1.0`, the requirement of the tested OpenClaw hosts. It was `>=20`.
+
+**Install instructions.** The README now gives the `openclaw plugins install` command for npm with an exact version, and a command that checks registration. Without a version, OpenClaw may select an older release that does not work there. On 2026.12.27 it selected 0.1.1, which installs but does not register. The installation instructions now use an exact npm version. ClawHub requires the publisher's name when addressing this plugin. The plain `npm install` command was removed, because it does not register the plugin with OpenClaw.
+
+**Testing.** All 65 tests passed on each of the 69 stable OpenClaw releases tested. Each installation registered all three hooks and three Gateway methods on macOS arm64 with Node.js 24.24.0.
 
 No change in `src/`.
 
